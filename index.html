@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Meenal ✨</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --gold: #ffd778;
+  --pink: #ff9ecb;
+  --bg: #10091e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 50% 0%, #42205c 0, #160d27 45%, #090611 100%);
+  color: white;
+  font-family: Poppins, sans-serif;
+  overflow-x: hidden;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  min-height: 100vh;
+  padding: 80px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.wrap {
+  width: min(950px, 100%);
+  margin: auto;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.kicker {
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #e9c8ff;
+  font-size: 11px;
+}
+
+h1 {
+  font-size: clamp(42px, 9vw, 86px);
+  line-height: 1.05;
+  margin: 15px 0;
+}
+
+h2 {
+  font-size: clamp(32px, 6vw, 56px);
+  margin: 10px 0 22px;
+}
+
+p {
+  line-height: 1.9;
+  color: #e5d9ed;
+  font-size: 14px;
+}
+
+.hero {
+  min-height: 100svh;
+}
+
+.hero .script {
+  font-size: clamp(35px, 7vw, 66px);
+}
+
+.glow {
+  text-shadow: 0 0 15px #ffb6e8, 0 0 35px #9e59c7;
+}
+
+.btn {
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  padding: 13px 25px;
+  background: linear-gradient(90deg, #a34b91, #6b3b9c);
+  color: white;
+  font: 600 13px Poppins;
+  cursor: pointer;
+  box-shadow: 0 0 22px #a54c9b55;
+  transition: .25s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 28px #e99bdb99;
+}
+
+.orb {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  margin: 25px auto;
+  background: radial-gradient(circle at 35% 30%, #ffe5a7, #ce72ba 45%, #4b236b 75%);
+  box-shadow: 0 0 45px #db80dc88;
+  display: grid;
+  place-items: center;
+  font-size: 70px;
+  border: 4px solid #ffdfaa;
+}
+
+.card {
+  background: linear-gradient(145deg, #2d1a40dd, #171025ee);
+  border: 1px solid #d9a9ff35;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 15px 50px #0005;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.tile {
+  padding: 22px 17px;
+  border-radius: 16px;
+  background: #ffffff0b;
+  border: 1px solid #ffffff17;
+}
+
+.tile .emoji {
+  font-size: 27px;
+}
+
+.tile h3 {
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.photo {
+  height: 220px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #4c2a62, #1a1028);
+  border: 1px dashed #d9a9ff88;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: #e9d4f4;
+  font-size: 12px;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo span {
+  padding: 10px;
+}
+
+input[type=file] {
+  display: none;
+}
+
+.upload-label {
+  display: inline-block;
+  margin: 8px 0 15px;
+  color: #ffd778;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.timeline {
+  border-left: 2px solid #d88bd6;
+  margin: 25px auto;
+  max-width: 600px;
+  text-align: left;
+}
+
+.moment {
+  padding: 0 0 22px 25px;
+  position: relative;
+}
+
+.moment:before {
+  content: '✦';
+  position: absolute;
+  left: -9px;
+  color: var(--gold);
+  background: #211332;
+}
+
+.promise {
+  min-height: 115px;
+}
+
+.cake {
+  font-size: 100px;
+  cursor: pointer;
+  filter: drop-shadow(0 0 20px #ff8acb);
+  transition: .3s;
+}
+
+.cake:hover {
+  transform: scale(1.08);
+}
+
+.note {
+  white-space: pre-line;
+  text-align: left;
+  background: #fff7df;
+  color: #593c56;
+  padding: 28px;
+  border-radius: 8px;
+  transform: rotate(-1deg);
+  font-family: Georgia, serif;
+  line-height: 1.9;
+  box-shadow: 0 15px 35px #0006;
+}
+
+footer {
+  padding: 35px 15px;
+  text-align: center;
+  color: #bba7c9;
+  font-size: 11px;
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  z-index: 5;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: .2;
+  }
+}
+
+.fade {
+  animation: fadein 1.4s ease both;
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.small {
+  font-size: 11px;
+  color: #bda9ca;
+}
+
+@media(max-width:600px) {
+  .section {
+    padding: 65px 17px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .photo {
+    height: 185px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<main>
+
+<!-- SECTION 1: WELCOME -->
+
+<section class="section hero">
+<div class="wrap fade">
+
+<div class="kicker">A little surprise made with love</div>
+
+<div class="orb">🎀</div>
+
+<div class="script">To the wonderful</div>
+
+<h1 class="script glow">Meenal Agarwal</h1>
+
+<p>
+Some people make ordinary days feel special.
+Today, this little corner of the universe is all yours. ✨
+</p>
+
+<p class="script" style="font-size:30px">
+12 December
+</p>
+
+<button class="btn"
+onclick="document.querySelector('#special').scrollIntoView()">
+Open your surprise ↓
+</button>
+
+</div>
+</section>
+
+
+<!-- SECTION 2: BIRTHDAY -->
+
+<section class="section" id="special">
+<div class="wrap">
+
+<div class="kicker">The day the world got brighter</div>
+
+<h2 class="script">The Special Day ✨</h2>
+
+<div class="card">
+
+<div style="font-size:46px">🎂 🎈 💖</div>
+
+<h2 class="script glow">
+Happy Birthday, Meenal!
+</h2>
+
+<p>
+Wishing you a day full of laughter, warm hugs,
+sweet surprises and everything that makes you happy.
+</p>
+
+<div class="script" style="font-size:32px;color:#ffacd9">
+12 · 12 · 2026
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- SECTION 3: PHOTO GALLERY -->
+
+<section class="section">
+<div class="wrap">
+
+<div class="kicker">Little pieces of happiness</div>
+
+<h2 class="script">Beautiful Memories 📸</h2>
+
+<div class="gallery" id="gallery">
+
+  <div class="photo">
+    <img src="images/WhatsApp Image 2026-12-11 at 10.55.44.jpeg" alt="Memory 1">
+  </div>
+
+  <div class="photo">
+    <img src="images/WhatsApp Image 2026-12-11 at 11.01.13.jpeg" alt="Memory 2">
+  </div>
+
+  <div class="photo">
+    <img src="images/WhatsApp Image 2026-12-11 at 11.13.58.jpeg" alt="Memory 3">
+  </div>
+
+  <div class="photo">
+    <img src="images/WhatsApp Image 2026-12-11 at 11.01.16.jpeg" alt="Memory 4">
+  </div>
+
+  
+
+</div>
+<p class="small">
+
+</p>
+
+</div>
+</section>
+
+
+<!-- SECTION 4: REASONS -->
+
+<section class="section">
+<div class="wrap">
+
+<div class="kicker">A few reasons</div>
+
+<h2 class="script">Why You're So Amazing 💫</h2>
+
+<div class="grid">
+
+<div class="tile">
+<div class="emoji">🌷</div>
+<h3>Your Kind Heart</h3>
+<p>You make people feel seen, valued and cared for.</p>
+</div>
+
+<div class="tile">
+<div class="emoji">✨</div>
+<h3>Your Spark</h3>
+<p>Your energy brings a little extra magic to every moment.</p>
+</div>
+
+<div class="tile">
+<div class="emoji">😂</div>
+<h3>Your Laughter</h3>
+<p>You turn simple moments into memories worth keeping.</p>
+</div>
+
+<div class="tile">
+<div class="emoji">💗</div>
+<h3>Simply You</h3>
+<p>Never stop being the lovely person you are.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- SECTION 5: FRIENDSHIP STORY -->
+
+<section class="section">
+<div class="wrap">
+
+<div class="kicker">Our little story</div>
+
+<h2 class="script">Moments to Remember 💞</h2>
+
+<div class="timeline">
+
+<div class="moment">
+<h3 style="color:#ffd778">The First Hello</h3>
+<p>Every beautiful friendship begins with a simple moment.</p>
+</div>
+
+<div class="moment">
+<h3 style="color:#ffd778">The Funniest Memories</h3>
+<p>All those laughs, random talks and unforgettable memories.</p>
+</div>
+
+<div class="moment">
+<h3 style="color:#ffd778">More Adventures Ahead</h3>
+<p>Here's to many more memories, milestones and happy days together.</p>
+</div>
+
+</div>
+
+<p class="small">
+These are just a few of the many wonderful moments we've shared.
+</p>
+
+</div>
+</section>
+
+
+<!-- SECTION 6: BIRTHDAY WISHES -->
+
+<section class="section">
+<div class="wrap">
+
+<div class="kicker">A few birthday wishes</div>
+
+<h2 class="script">My Promises to You 🌙</h2>
+
+<div class="grid">
+
+<div class="tile promise">
+<div class="emoji">🌈</div>
+<p>May your days be filled with reasons to smile.</p>
+</div>
+
+<div class="tile promise">
+<div class="emoji">🦋</div>
+<p>May every new chapter bring beautiful opportunities.</p>
+</div>
+
+<div class="tile promise">
+<div class="emoji">🌟</div>
+<p>May you always believe in your dreams.</p>
+</div>
+
+<div class="tile promise">
+<div class="emoji">🥰</div>
+<p>May you always be surrounded by genuine love and happiness.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- SECTION 7: INTERACTIVE CAKE -->
+
+<section class="section">
+<div class="wrap">
+
+<div class="kicker">Make a wish</div>
+
+<h2 class="script">A Cake for You! 🎂</h2>
+
+<div class="cake" onclick="blowCandles()" id="cake">
+🎂
+</div>
+
+<p id="cakeText">
+Tap the cake to make a birthday wish!
+</p>
+
+<button class="btn" onclick="celebrate()">
+Celebrate Meenal 🎉
+</button>
+
+</div>
+</section>
+
+
+<!-- SECTION 8: PERSONAL LETTER -->
+
+<section class="section">
+<div class="wrap">
+
+<div class="kicker">Just for you</div>
+
+<h2 class="script">A Little Note 💌</h2>
+
+<div class="note">
+
+Dear Meenal,
+
+Happy Birthday! 💗
+
+I hope this year brings you endless happiness,
+good health, success and countless reasons to smile.
+
+Keep shining, keep growing and keep being
+your wonderful self.
+
+Thank you for all the lovely moments and memories.
+May all your dreams find their way to you.
+
+Wishing you the happiest birthday and an amazing year ahead!
+
+With lots of love,
+Mehak Sharma💕
+
+</div>
+
+<p style="margin-top:28px" class="script glow">
+Stay blessed. Stay magical. ✨
+</p>
+
+<button class="btn" onclick="celebrate()">
+Send birthday sparkle ✨
+</button>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+Made especially for Meenal Agarwal · 12 December 2026 💜
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// STAR ANIMATION
+
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+
+let stars = [];
+
+function resize() {
+
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+stars = Array.from({length:110}, () => ({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*1.7+.3,
+a:Math.random(),
+s:Math.random()*.012+.003
+}));
+
+}
+
+function draw() {
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+stars.forEach(s => {
+
+s.a += s.s;
+
+if(s.a > 1 || s.a < 0) {
+s.s *= -1;
+}
+
+ctx.globalAlpha = Math.max(.15,Math.min(1,s.a));
+ctx.fillStyle = '#fff0c2';
+
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fill();
+
+});
+
+requestAnimationFrame(draw);
+
+}
+
+addEventListener('resize',resize);
+
+resize();
+draw();
+
+
+// PHOTO GALLERY
+
+document.getElementById('photos').addEventListener('change',e => {
+
+const files = [...e.target.files].slice(0,8);
+
+const gallery = document.getElementById('gallery');
+
+gallery.innerHTML = '';
+
+files.forEach(file => {
+
+const url = URL.createObjectURL(file);
+
+const div = document.createElement('div');
+div.className = 'photo';
+
+const img = document.createElement('img');
+
+img.src = url;
+img.alt = 'Birthday memory';
+
+div.appendChild(img);
+
+gallery.appendChild(div);
+
+});
+
+});
+
+
+// CONFETTI ANIMATION
+
+function confetti(n=90) {
+
+const symbols = ['✦','♥','✧','●','★'];
+
+for(let i=0;i<n;i++) {
+
+const el = document.createElement('div');
+
+el.className = 'confetti';
+
+el.textContent = symbols[
+Math.floor(Math.random()*symbols.length)
+];
+
+el.style.left = Math.random()*100+'vw';
+
+el.style.color = [
+'#ffd778',
+'#ff9ecb',
+'#d8a8ff',
+'#fff'
+][Math.floor(Math.random()*4)];
+
+el.style.fontSize = (10+Math.random()*16)+'px';
+
+el.style.animationDuration = (3+Math.random()*4)+'s';
+
+document.body.appendChild(el);
+
+setTimeout(() => el.remove(),7500);
+
+}
+
+}
+
+
+// CELEBRATION BUTTON
+
+function celebrate() {
+
+confetti(130);
+
+document.getElementById('cakeText').textContent =
+'May all your birthday wishes come true, Meenal! 💖';
+
+}
+
+
+// CAKE INTERACTION
+
+function blowCandles() {
+
+document.getElementById('cake').textContent = '🍰';
+
+document.getElementById('cakeText').textContent =
+'Wish made! Have the sweetest year ahead! 💗';
+
+confetti(65);
+
+}
+
+</script>
+
+</body>
+</html>
